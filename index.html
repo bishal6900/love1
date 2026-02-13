@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>divya ❤️</title>
+
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg, #ff758c, #ff7eb3);
+            color:white;
+            text-align:center;
+            /* Allow vertical scrolling for the long letter on mobile */
+            overflow-x:hidden; 
+            overflow-y:auto;
+            min-height:100vh;
+        }
+
+        /* FLOATING HEARTS */
+        .heart{
+            position:fixed;
+            bottom:-50px;
+            font-size:20px;
+            animation:floatUp linear forwards;
+            pointer-events:none;
+            z-index:1;
+        }
+
+        @keyframes floatUp{
+            0%{ transform:translateY(0) scale(1); opacity:0.8; }
+            100%{ transform:translateY(-110vh) scale(2); opacity:0; }
+        }
+
+        /* FIREWORK */
+        .firework{
+            position:fixed;
+            width:6px;
+            height:6px;
+            border-radius:50%;
+            pointer-events:none;
+            z-index:9999;
+        }
+
+        /* STICKER POPUP */
+        #overlay{
+            display:none;
+            position:fixed;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.4);
+            top:0;
+            left:0;
+            z-index:999;
+        }
+
+        #stickerBox{
+            display:none;
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            background:white;
+            padding:20px;
+            border-radius:20px;
+            width:85%;
+            max-width:300px;
+            z-index:1000;
+            animation:pop 0.3s ease;
+        }
+
+        @keyframes pop{
+            from{transform:translate(-50%,-50%) scale(0);}
+            to{transform:translate(-50%,-50%) scale(1);}
+        }
+
+        #stickerImg{
+            width:100%;
+            border-radius:15px;
+            margin-bottom:10px;
+        }
+
+        #stickerText{
+            color:#ff4d6d;
+            font-weight:bold;
+        }
+
+        /* FIRST PAGE */
+        #firstPage{
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            align-items:center;
+            position:relative;
+            z-index:2;
+            padding: 20px;
+        }
+
+        .hero-img{
+            width:100%;
+            max-width:300px;
+            border-radius:25px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        h2{
+            margin-top:30px;
+            font-size:1.8rem;
+        }
+
+        .buttons{
+            margin-top:40px;
+            display:flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap; /* Helps buttons stack if they get too big */
+        }
+
+        button{
+            padding:15px 30px;
+            font-size:18px;
+            border:none;
+            border-radius:50px;
+            cursor:pointer;
+            font-weight:bold;
+            transition:all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        #yesBtn{ background:#ff4d6d; color:white; }
+        #noBtn{ background:white; color:#ff4d6d; }
+
+        /* LOVE PAGE */
+        #lovePage{
+            display:none;
+            padding:40px 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .fade-in{
+            animation:fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+
+        .glow{
+            font-size:2.2rem;
+            margin-bottom:25px;
+            text-shadow:0 0 15px white;
+        }
+
+        .love-img{
+            width:100%;
+            max-width:320px;
+            border-radius:25px;
+            margin-bottom:30px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .letter{
+            max-width:600px;
+            margin:0 auto 50px auto;
+            line-height:1.7;
+            background:rgba(255,255,255,0.2);
+            padding:25px;
+            border-radius:20px;
+            backdrop-filter:blur(10px);
+            text-align: left;
+            font-size: 1.05rem;
+        }
+
+        .signature{
+            text-align:right;
+            margin-top:25px;
+            font-style:italic;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="love.mp3" type="audio/mpeg">
+</audio>
+
+<div id="overlay"></div>
+
+<div id="stickerBox">
+    <img id="stickerImg" src="">
+    <div id="stickerText"></div>
+</div>
+
+<div id="firstPage">
+    <img src="stiker.png" class="hero-img">
+    <h2>Will You Be My Valentine?</h2>
+
+    <div class="buttons">
+        <button id="yesBtn">YES 💕</button>
+        <button id="noBtn">NO 😢</button>
+    </div>
+</div>
+
+<div id="lovePage">
+    <div class="glow">tha teyo 🤣</div>
+    <img src="divya.jpeg" class="love-img">
+    <div class="letter">
+        <p>Divya, it's our first valentine ik dharai vako xoina veteko but feels like ik you from long time ago. being in long distance relationship is hard to trust and stay long on to it ik that still i will try my best to be loyal and the person you like.</p><br>
+        <p>Thank you for coming in boring and empty life. you bring so much happiness in my life. thank you for everything that you have done to make me happy.</p><br>
+        <p>ik alik rude xu hola taeley chaiyako jasto xoina hoina but i will try to be that person which you like hope our relationship end up as we become husband and wife not as Ex.</p><br>
+        <p>At least thankyou for loving me and iloveyoutoobabee and hope this valentine brings alot of happiness which you deserve. not only in this valentine but each and every day i will gonna love you and hope this distance will end soon..</p>
+        <div class="signature">
+            Forever yours ❤️
+        </div>
+    </div>
+</div>
+
+<script>
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const overlay=document.getElementById("overlay");
+const stickerBox=document.getElementById("stickerBox");
+const stickerImg=document.getElementById("stickerImg");
+const stickerText=document.getElementById("stickerText");
+const music=document.getElementById("bgMusic");
+
+let noScale=1;
+let yesScale=1;
+
+const responses=[
+    {msg:"Wrong answer 😏", img:"https://media.giphy.com/media/OPU6wUKARA8AU/giphy.gif"},
+    {msg:"Think again 👀", img:"https://media.giphy.com/media/7SF5scGB2AFrO/giphy.gif"},
+    {msg:"Are you sure? 🥺", img:"https://media.giphy.com/media/BEob5qwFkSJ7G/giphy.gif"},
+    {msg:"That’s illegal 😤", img:"https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif"},
+    {msg:"Try again 😂", img:"https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"}
+];
+
+yesBtn.addEventListener("click",function(){
+    document.getElementById("firstPage").style.display="none";
+    const lovePage=document.getElementById("lovePage");
+    lovePage.style.display="block";
+    lovePage.classList.add("fade-in");
+    
+    // Attempt to play music (Note: browsers often block autoplay until a click)
+    music.play().catch(e => console.log("Music play blocked by browser"));
+    
+    launchFireworks();
+});
+
+noBtn.addEventListener("click",function(){
+    const random=responses[Math.floor(Math.random()*responses.length)];
+    stickerImg.src=random.img;
+    stickerText.innerText=random.msg;
+    overlay.style.display="block";
+    stickerBox.style.display="block";
+
+    setTimeout(()=>{
+        stickerBox.style.display="none";
+        overlay.style.display="none";
+    },2000);
+
+    noScale-=0.15;
+    yesScale+=0.15;
+
+    if(noScale>0.2){
+        noBtn.style.transform=`scale(${noScale})`;
+        yesBtn.style.transform=`scale(${yesScale})`;
+    }else{
+        noBtn.style.display="none";
+    }
+});
+
+overlay.addEventListener("click",function(){
+    stickerBox.style.display="none";
+    overlay.style.display="none";
+});
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+15)+"px";
+    heart.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,500);
+
+function launchFireworks(){
+    for(let i=0;i<8;i++){
+        setTimeout(()=>createExplosion(),i*400);
+    }
+}
+
+function createExplosion(){
+    const x=Math.random()*window.innerWidth;
+    const y=Math.random()*window.innerHeight/2;
+
+    for(let i=0;i<50;i++){
+        const particle=document.createElement("div");
+        particle.classList.add("firework");
+        particle.style.backgroundColor=`hsl(${Math.random()*360},100%,50%)`;
+        particle.style.left=x+"px";
+        particle.style.top=y+"px";
+        document.body.appendChild(particle);
+
+        const angle=Math.random()*2*Math.PI;
+        const distance=Math.random()*150;
+        const dx=Math.cos(angle)*distance;
+        const dy=Math.sin(angle)*distance;
+
+        particle.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${dx}px,${dy}px)`,opacity:0}
+        ],{duration:1000,easing:"ease-out"});
+
+        setTimeout(()=>particle.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
